@@ -50,6 +50,8 @@
     strollPx: 80,
     strollSpeedPxPerSec: 42,
     walkFrameMs: 220,
+    yayFastMs: 80,                     // yay_2 <-> yay_3 flicker speed (smaller = faster)
+    yayFastLoops: 12,                  // how many yay_2/yay_3 pairs (12 x 2 x 80ms = about 1.9s)
     dropFrameMs: 200,                  // each frame of the hop off the cloud (drop_1, drop_2)
     standBeatMs: 350,                  // how long she holds the standing pose
 
@@ -89,6 +91,7 @@
        text   "[[label]]" turns the label into an inline link to href
        href   link target; with no [[ ]] a hint link is added below
        action 'region' = opens the existing Regional Change dialog
+       action 'vending' = opens the S.O.S Vending Machine window (window.openVending)
        needs  element id that must exist for the line to be used
      =================================================================== */
   const LANG = /^vi/i.test(document.documentElement.lang || '') ? 'vi' : 'en';
@@ -120,6 +123,18 @@
         { text: 'Hey! The commission board is over there! →', href: LINKS.board, hint: 'Take me there ▸' },
         "You're still looking? Take your time! ♡"
       ],
+      points: [
+        { text: "Remember to check the Brigade's current points first, so Kyon doesn't have to bluntly reject you!", action: 'vending', hint: 'Open the vending machine ▸' },
+        { text: 'The Brigade is a vending machine: no bargaining, no change back!', action: 'vending', hint: 'See how points work ▸' },
+        'A Full Illustration costs 4 points and a Chibi only 1. Pick what fits!',
+        'Only 2 points left? Then up to 2 Chibis! Kyon cannot squeeze in a 4-pointer...',
+        'Kyon runs on energy points. Be kind, check the meter first! ♡'
+      ],
+      soldOut: [
+        { text: 'The vending machine is SOLD OUT... but it restocks next month! ♡', action: 'vending', hint: 'Open the vending machine ▸' },
+        '0 points left! The Brigade doors are locked until the monthly restock.',
+        'Kyon is out of energy... please come back next month!'
+      ],
       qa: [{ text: 'Do you need any help?', href: LINKS.qa, hintKey: 'qaHint' }],
       mobile: [
         'Remember if you are on mobile you can scroll the taskbar!',
@@ -132,7 +147,8 @@
         { text: 'Lost in translation? Let me help!', action: 'region', needs: 'reg-btn' }
       ],
       blush: ['Eep! ♡', 'Hehe~', 'H-hi! ♡', 'That tickles!'],
-      yay: ['YAYYYYY!! 🎉', 'YOU DID IT!! ♡', 'I KNEW YOU COULD DO IT!', 'AMAZING!! TIME FOR A BREAK!'],
+      feed: ['Yum! Thank you! ♡', 'Omnomnom~ ♡', "It's so good! ♡", 'A snack from the Brigade? Yay!', 'Hehe~ you spoil me!'],
+      yay: ['YAYYYYY!! 🎉', 'YOU DID IT!! ♡', 'I KNEW YOU COULD DO IT!', 'AMAZING!! IM SO PROUD OF YOU!!'],
       lose: ['Oh no... 🥺', 'Maybe we should take a little break...', 'Mmm... wake me up when you win...'],
       quickLose: 'Another one? Already?',
       yawn: '*yaaawn*... still going?',
@@ -167,6 +183,18 @@
         { text: 'Này! Bảng commission ở đằng kia kìa! →', href: LINKS.board, hint: 'Dẫn mình tới đó ▸' },
         'Bạn vẫn đang xem à? Cứ thong thả! ♡'
       ],
+      points: [
+        { text: 'Nhớ xem điểm hiện tại của Đoàn trước nhé, để Kyon khỏi phải từ chối thẳng thừng với bạn!', action: 'vending', hint: 'Mở máy bán hàng ▸' },
+        { text: 'Đoàn giống máy bán hàng tự động: không mặc cả, không thối tiền!', action: 'vending', hint: 'Xem cách tính điểm ▸' },
+        'Minh họa toàn thân là 4 điểm, Chibi chỉ 1 điểm. Chọn món vừa túi điểm nhé!',
+        'Còn 2 điểm thôi à? Vậy đặt tối đa 2 Chibi nhé! Kyon không nhét vừa món 4 điểm đâu...',
+        'Kyon chạy bằng điểm năng lượng. Hãy xem thanh điểm trước nha! ♡'
+      ],
+      soldOut: [
+        { text: 'Máy bán hàng HẾT HÀNG rồi... nhưng tháng sau sẽ nạp lại! ♡', action: 'vending', hint: 'Mở máy bán hàng ▸' },
+        'Hết điểm rồi! Cửa Đoàn khóa tới đợt nạp lại hàng tháng.',
+        'Kyon cạn năng lượng rồi... tháng sau quay lại nhé!'
+      ],
       qa: [{ text: 'Bạn cần giúp gì không?', href: LINKS.qa, hintKey: 'qaHint' }],
       mobile: [
         'Nhớ là nếu dùng điện thoại, bạn có thể cuộn thanh taskbar nhé!',
@@ -179,7 +207,8 @@
         { text: 'Lạc trong bản dịch à? Để mình giúp!', action: 'region', needs: 'reg-btn' }
       ],
       blush: ['Ái chà! ♡', 'Hehe~', 'X-xin chào! ♡', 'Nhột quá!'],
-      yay: ['YAYYYYY!! 🎉', 'BẠN LÀM ĐƯỢC RỒI!! ♡', 'MÌNH BIẾT BẠN LÀM ĐƯỢC MÀ!', 'TUYỆT VỜI!! NGHỈ GIẢI LAO NÀO!'],
+      feed: ['Ngon quá! Cảm ơn nha! ♡', 'Nhồm nhoàm~ ♡', 'Ngon ghê! ♡', 'Đồ ăn của Đoàn à? Yay!', 'Hehe~ cưng chiều tớ quá!'],
+      yay: ['YAYYYYY!! 🎉', 'BẠN LÀM ĐƯỢC RỒI!! ♡', 'MÌNH BIẾT BẠN LÀM ĐƯỢC MÀ!', 'TUYỆT VỜI!! MÌNH BIẾT CẬU LÀM ĐƯỢC MÀ !!!!'],
       lose: ['Ôi không... 🥺', 'Hay mình nghỉ một chút nhé...', 'Ưmm... thắng rồi thì gọi mình dậy nhé...'],
       quickLose: 'Lại nữa à? Nhanh vậy sao?',
       yawn: '*ngáp*... bạn vẫn đang chơi à?',
@@ -204,7 +233,7 @@
     drop:         { n: 2, ph: ['😯', '😲'] },            // amane_drop_1.png, amane_drop_2.png: slipping off the cloud
     standing:     { n: 1, file: 'amane_standing.png',   // amane_standing.png: standing next to the cloud
                     ph: ['🧍'] },
-    yay:          { n: 5, ph: ['😮', '🙌', '🎉', '🎉', '🥳'] },
+    yay:          { n: 3, ph: ['🙌', '🎉', '🥳'] },       // amane_yay_1.png (arms up) then _2 / _3 flicker super fast
     snooze_start: { n: 5, ph: ['👀', '😑', '🥱', '😪', '💤'] }, // look / blink / yawn / droop / curl
     sleep:        { n: 2, ph: ['😴', '💤'] },            // breathing loop
     wakeup:       { n: 2, ph: ['🥺', '😊'] },
@@ -386,6 +415,13 @@
     await wait(1500, ep);
   };
 
+  /* --- feed (vending machine item dropped on her): same blush sprites, always says a line --- */
+  const sceneFeed = () => async ep => {
+    sfx('happy'); show('blush', 0); await wait(350, ep);
+    show('blush', 1); say(pick(T.feed));
+    await wait(2000, ep);
+  };
+
   /* --- leaving / rejoining the cloud ---
      dropOff: drop_1 -> drop_2 -> standing.  climbBack plays it in reverse.
      Used by every scene where she is on her feet (wave, stroll). */
@@ -410,14 +446,24 @@
     await climbBack(ep);
   };
 
-  /* --- yay: Minesweeper victory --- */
+  /* --- yay: Minesweeper victory ---
+         yay_1 (arms up, speech bubble) then yay_2 / yay_3 repeated super fast.
+         Reduced motion: no rapid flicker, just 1 -> 2 -> 3 once, slowly. --- */
   const sceneYay = () => async ep => {
     setSleeping(false);
     sfx('amazed');
-    show('yay', 0); await wait(300, ep);
-    show('yay', 1); say(pick(T.yay)); await wait(320, ep);
-    for (let k = 0; k < 3; k++) { show('yay', 2); await wait(240, ep); show('yay', 3); await wait(240, ep); }
-    show('yay', 4); sparkles(); await wait(900, ep);
+    show('yay', 0); say(pick(T.yay)); await wait(350, ep);
+    if (reduced()) {
+      show('yay', 1); await wait(500, ep);
+      show('yay', 2); await wait(900, ep);
+      return;
+    }
+    sparkles();
+    for (let k = 0; k < CFG.yayFastLoops; k++) {
+      show('yay', 1); await wait(CFG.yayFastMs, ep);
+      show('yay', 2); await wait(CFG.yayFastMs, ep);
+    }
+    await wait(500, ep);                               // hold the last pose a moment
   };
 
   /* --- snooze: Minesweeper loss. quick=true -> she stares first --- */
@@ -566,10 +612,11 @@
         a.className = 'amane-hint'; a.href = entry.href; a.textContent = hint;
         if (entry.external) { a.target = '_blank'; a.rel = 'noopener'; }
         msg.append(a);
-      } else if (entry.action === 'region' && hint) {
+      } else if ((entry.action === 'region' || entry.action === 'vending') && hint) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'amane-act amane-hint'; b.textContent = hint;
-        b.addEventListener('click', () => { hideBubble(); const r = $('reg-btn'); if (r) r.click(); });
+        if (entry.action === 'vending') b.addEventListener('click', () => { hideBubble(); if (window.openVending) window.openVending(); });
+        else b.addEventListener('click', () => { hideBubble(); const r = $('reg-btn'); if (r) r.click(); });
         msg.append(b);
       }
     }
@@ -662,11 +709,17 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && bubbleOpen) hideBubble(); });
 
   /* weighted random chatter */
+  /* points lines: sold-out lines when the board says 0 points left (window.BRIGADE_POINTS) */
+  function pointsPool() {
+    const P = window.BRIGADE_POINTS;
+    return (P && P.left <= 0 && T.soldOut) ? T.soldOut : T.points;
+  }
   function pickChatter() {
     const now = Date.now();
     const pools = [
       { w: 4, list: T.greet },
       { w: 3, list: T.commission },
+      { w: 3, list: pointsPool() },
       { w: 1, list: T.qa },
       { w: 2, list: T.language.filter(e => $(e.needs)) }
     ];
@@ -830,6 +883,7 @@
   };
   window.AMANE = {
     say: t => say(t, { force: true }),
-    play: n => { if (!SCENES[n]) return false; interrupt(); return runScene(SCENES[n]()); }
+    play: n => { if (!SCENES[n]) return false; interrupt(); return runScene(SCENES[n]()); },
+    feed: async () => { interrupt(); if (sleeping) await runScene(sceneWake()); return runScene(sceneFeed()); }
   };
 })();

@@ -652,6 +652,96 @@
     .cf-b input{font:inherit;padding:3px 4px;border:1px solid #7f9db9;border-radius:0;box-shadow:inset 1px 1px 2px rgba(0,0,0,.15)}
     .cf-b small{color:#666}
     .cf-err{grid-column:1/-1;min-height:1.2em;color:#d80000;font-weight:700}
+      /* ===== POINTS SYSTEM: status meter + S.O.S Vending Machine window ===== */
+    .pts{display:flex;gap:3px;flex-wrap:wrap}
+    .pt{width:14px;height:14px;border:2px solid #000;background:#fff;transform:rotate(45deg);margin:2px 4px}
+    .pt.on{background:#ffea00;box-shadow:0 0 0 1px #ff0055}
+    .points-tos .btn{margin-top:4px}
+    .c-pts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:6px 10px;border:1px solid #7f9db9;background:#fff;font-size:.82rem;line-height:1.4}
+    .c-pts.bad{border-color:#c00000;background:#fff0f0;color:#9b0000;font-weight:700}
+    .c-pts .btn{padding:3px 8px;font-size:.72rem}
+    .btn:disabled,.btn.dis{opacity:.5;cursor:not-allowed;filter:grayscale(.7);pointer-events:none}
+    .vend-win{position:fixed;left:24px;top:120px;z-index:940;width:min(400px,calc(100vw - 20px));background:#ece9d8;border:3px solid #0831d9;border-top:0;border-radius:8px 8px 0 0;box-shadow:4px 6px 0 rgba(0,0,0,.3);font:.8rem Tahoma,Verdana,sans-serif;color:#000}
+    .vend-win[hidden],.vend-fab[hidden]{display:none}
+    body.lock .vend-win,body.lock .vend-fab{display:none}
+    .vend-tb{display:flex;align-items:center;gap:6px;margin:0 -3px;padding:4px 4px 4px 8px;background:var(--xp);color:#fff;font:700 .85rem Trebuchet MS,sans-serif;text-shadow:1px 1px 0 #0f1089;border-radius:7px 7px 0 0;cursor:move;user-select:none;touch-action:none}
+    .vend-tb .vend-t{flex:1}
+    .vend-x{width:22px;height:22px;padding:0;border:1px solid #fff;border-radius:3px;background:linear-gradient(#e97f67,#d3472d);color:#fff;font:700 15px/18px Trebuchet MS,sans-serif;text-shadow:none;cursor:pointer}
+    .vend-x:hover{filter:brightness(1.12)}
+    .vend-x:focus-visible{outline:2px solid #ffea00;outline-offset:1px}
+    .vend-body{padding:10px;max-height:calc(100vh - 180px);overflow-y:auto}
+    .vm{margin-bottom:8px;padding:8px;background:linear-gradient(#d8d4c2,#bcb8a4);border:3px solid #3b3b3b;border-radius:10px 10px 4px 4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),3px 3px 0 rgba(0,0,0,.25)}
+    .vm-sign{margin:0 0 8px;padding:5px 8px;text-align:center;font:700 .85rem 'Courier New',monospace;letter-spacing:.14em;color:#fff;background:var(--xp);border:2px solid #003c74;border-radius:4px;outline:2px dotted #ffea00;outline-offset:-5px;text-shadow:1px 1px 0 #0f1089}
+    .vm-main{display:grid;grid-template-columns:1fr 86px;gap:8px}
+    .vm-glass{display:flex;flex-direction:column;gap:6px;padding:6px;background:linear-gradient(135deg,#cfe8f2,#eef8fc 45%,#b9d9e8);border:3px solid #3b3b3b;border-radius:4px;box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+    .vm-shelf{display:grid;gap:5px;padding-bottom:6px;border-bottom:5px solid #8d8a7a}
+    .vm-shelf:last-child{border-bottom:0;padding-bottom:0}
+    .vm-shelf.s3{grid-template-columns:repeat(3,1fr)}.vm-shelf.s2{grid-template-columns:repeat(2,1fr)}
+    .vm-slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 3px 3px;background:var(--bg,#888);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.55);border:2px solid rgba(0,0,0,.6);border-radius:4px;overflow:hidden}
+    .vm-slot::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%);pointer-events:none}
+    .vm-code{position:absolute;top:2px;left:3px;z-index:1;padding:0 4px;background:rgba(0,0,0,.6);color:#fff;font:700 .6rem 'Courier New',monospace;border-radius:2px;text-shadow:none}
+    .vm-prod{display:grid;place-items:center;width:100%;aspect-ratio:3/4}
+    .vm-prod img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+    .vm-prod .vm-fb{display:grid;place-items:center;font-size:1.7rem;line-height:1;text-align:center}
+    .vm-fb small{font:700 .6rem Tahoma,sans-serif}
+    .vm-name{font-size:.58rem;line-height:1.1;text-align:center;font-weight:700}
+    .vm-price{padding:0 6px;background:#fff;color:#000;border:1px solid #000;border-radius:2px;text-shadow:none;font:700 .68rem 'Courier New',monospace}
+    .vm-slot.off{filter:grayscale(1) brightness(.7)}
+    .vm-slot.off::after{content:attr(data-off);position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-8deg);padding:1px 5px;white-space:nowrap;background:#d3472d;color:#fff;border:1px solid #fff;font:700 .6rem Tahoma,sans-serif;text-shadow:none;filter:none}
+    .vm-side{display:flex;flex-direction:column;gap:6px}
+    .vm-lcd{padding:4px 3px;text-align:center;background:#dcebb8;border:2px inset #8a8a7a;color:#1f3d12;font:700 .6rem 'Courier New',monospace;line-height:1.3}
+    .vm-lcd .pn-led{display:block;font-size:.8rem}
+    .pn-led.out{color:#c00000;animation:pnBlink 1s steps(1) infinite}
+    @keyframes pnBlink{50%{opacity:.3}}
+    .vm-pad{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+    .vm-pad i{display:block;height:16px;background:linear-gradient(#fff,#cfcbbb);border:1px solid #3b3b3b;border-radius:3px;font:700 .6rem/14px 'Courier New',monospace;text-align:center;font-style:normal;color:#222}
+    .vm-coin{margin-top:auto;padding:5px 3px;text-align:center;background:#2b2b2b;border:2px solid #3b3b3b;border-radius:4px;color:#ffea00;font:700 .55rem 'Courier New',monospace;letter-spacing:.05em}
+    .vm-coin{width:100%;cursor:pointer}
+    .vm-coin:hover{background:#3a3a3a;color:#fff35c}
+    .vm-coin:disabled{opacity:.7;cursor:wait}
+    .vm-left{margin:0;padding:3px 2px;text-align:center;font:700 .58rem/1.25 Tahoma,Verdana,sans-serif;color:#1b1230;background:#fff;border:1px solid #7f9db9;border-radius:3px}
+    .vm-left b{font-size:.8rem}
+    .vm-left.out{color:#9b0000;background:#fff0f0;border-color:#c00000}
+    .vm-coin:active i{background:#ffea00}
+    .vm-coin:focus-visible{outline:2px solid #fff35c;outline-offset:2px}
+    #calc{scroll-margin-top:70px}
+    .vm-coin i{display:block;width:6px;height:22px;margin:4px auto 0;background:#000;border:1px solid #777;border-radius:3px}
+    .vm-flap{position:relative;margin-top:8px;height:64px;display:grid;place-items:center;background:#2b2b2b;border:3px solid #3b3b3b;border-radius:4px;color:#8a8a8a;font:700 .65rem 'Courier New',monospace;letter-spacing:.25em;box-shadow:inset 0 4px 8px #000}
+    .vm-slot{cursor:pointer;transition:transform .08s,filter .08s}
+    .vm-slot:not(.off):hover{transform:translateY(-2px);filter:brightness(1.1)}
+    .vm-slot:not(.off):active{transform:translateY(1px)}
+    .vm-slot.off{cursor:not-allowed}
+    .vm-slot:focus-visible{outline:3px solid #38d6ff;outline-offset:1px}
+    .vm-item{position:relative;z-index:1;width:42px;height:54px;display:grid;place-items:center;background:var(--bg,#888);border:2px solid rgba(255,255,255,.85);border-radius:4px;box-shadow:0 3px 0 rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;animation:vmDrop .5s cubic-bezier(.3,1.4,.5,1)}
+    .vm-item img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;-webkit-user-drag:none}
+    .vm-item .vm-fb{display:grid;place-items:center;font-size:1.4rem;line-height:1}
+    .vm-item .vm-fb small{display:none}
+    .vm-item.lifted{opacity:.3}
+    .vm-item:focus-visible{outline:3px solid #38d6ff;outline-offset:2px}
+    .vm-ghost{position:fixed;z-index:2147483000;margin:0;pointer-events:none;cursor:grabbing;animation:none;opacity:.95;transform:translate(-50%,-60%) rotate(-6deg) scale(1.15)}
+    .vm-flap.has .vm-push{opacity:.25}
+    @keyframes vmDrop{from{transform:translateY(-90px);opacity:0}60%{opacity:1}}
+    .amane-sprite.feed-hot{outline:3px dashed #ff0055;outline-offset:4px;border-radius:12px}
+.vend-note{position:relative;width:96px;aspect-ratio:1;box-sizing:border-box;margin:4px auto 2px;padding:12px 8px 8px;display:grid;place-items:center;text-align:center;background:linear-gradient(#fff6a0,#fff35c 30%);color:#3b2a00;font:700 .68rem/1.25 'Comic Sans MS','Trebuchet MS',sans-serif;border:0;box-shadow:2px 4px 4px rgba(0,0,0,.35);transform:rotate(-3deg)}
+    .vend-note::before{content:"📌";position:absolute;top:-9px;left:50%;margin-left:-8px;font-size:.95rem}
+    .vend-hint{margin:0 0 8px;padding:6px 8px;background:#fffbe0;border:1px dashed #c9b400;line-height:1.4}
+    @media (prefers-reduced-motion:reduce){.vm-item{animation:none}.vm-slot{transition:none}}
+    .vend-legend{margin:0 0 8px;padding:6px 8px;background:#fff;border:1px solid #7f9db9;line-height:1.45}
+    .vend-lead{margin:0 0 8px;padding:8px;line-height:1.45;background:#fff;border:1px solid #7f9db9}
+    .vend-rules{margin:0 0 8px 18px;line-height:1.45}
+    .vend-rules li{margin-bottom:3px}
+    .vend-foot{margin:0;padding-top:8px;border-top:1px dashed #aca899;font-style:italic}
+    .vend-fab{position:fixed;left:18px;bottom:108px;z-index:900;width:72px;height:72px;padding:0;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;animation:vendBob 1.6s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+    .vend-fab img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+    .vend-fab .vend-em{font-size:44px;line-height:1}
+    .vend-fab:hover,.vend-fab:focus-visible{animation:vendShake .35s linear infinite}
+    .vend-fab:focus-visible{outline:3px solid #316ac5;outline-offset:2px;border-radius:8px}
+    .vend-badge{position:absolute;top:-4px;right:-6px;min-width:22px;padding:1px 5px;box-sizing:border-box;text-align:center;font:700 .72rem Tahoma,sans-serif;color:#fff;background:#2fbf2f;border:2px solid #fff;border-radius:999px;box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+    .vend-badge.out{background:#d3472d}
+    @keyframes vendBob{to{transform:translateY(-4px)}}
+    @keyframes vendShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) translateX(-1px)}75%{transform:rotate(5deg) translateX(1px)}}
+    @media (max-width:640px){.vend-fab{left:10px;bottom:100px;width:60px;height:60px}.vend-win{left:10px;right:10px;top:70px;width:auto}}
+    @media (prefers-reduced-motion:reduce){.vend-fab,.vend-fab:hover,.vend-fab:focus-visible,.pn-led.out{animation:none}}
   </style>
   <link rel="stylesheet" href="amane.css">
 </head>
@@ -695,7 +785,7 @@
     <!-- HEADER -->
     <div class="header-banner">
       <h1>S.O.S. BRIGADE OFFICIAL COMMISSION BOARD</h1>
-      <p class="header-subtext">Hey! Thanks for stopping by! The S.O.S. Brigade commission slots are officially open!<br><br>I have no interest in ordinary DMs, so if you're a bot or a spammer, BACK OFF!</p>
+      <p class="header-subtext">Hey! Thanks for stopping by! The S.O.S. Brigade runs on a monthly points system, so check the points meter before ordering!<br><br>I have no interest in ordinary DMs, so if you're a bot or a spammer, BACK OFF!</p>
 
       <div class="haruhi-top-right">
         <img src="assets/sprites/haruhi 2.png" alt="Haruhi Layer 2" class="haruhi-layer layer-bottom">
@@ -904,6 +994,7 @@
         <label class="ad"><input type="checkbox" data-k="h" data-min="5" data-max="5" data-n="Chibi cameo"> Chibi cameo +$5</label>
       </div>
       <div class="total" id="c-total"></div>
+      <div class="c-pts" id="c-pts" role="status" aria-live="polite"><span id="c-pts-t"></span><button class="btn alt" id="c-pts-open" type="button">🥤 Open the vending machine</button></div>
       <p class="quip" id="c-promo" style="display:none"></p>
       <div id="c-sum"></div>
       <textarea id="c-req" aria-label="Request details"></textarea>
@@ -924,6 +1015,12 @@
       </div>
 
       <div class="section-title">📜 The Chief's Rules — Terms of Service</div>
+
+      <div class="info-box points-tos" id="points">
+        <p><strong>⚡ Important: Monthly Energy Budget (8–10 points)</strong><br>Orders are accepted by the points left: <b>Full Illustration = 4 points, Chibi Gremlin = 1 point</b>. No bargaining, and 0 points = SOLD OUT until the monthly restock. VGen slots are adjusted manually.</p>
+        <button class="btn alt" id="points-open" type="button">🥤 Open the S.O.S Vending Machine</button>
+      </div>
+
 
       <div class="blacklist-box">
         <div class="blacklist-title">🚫 The Blacklist (Will NOT Draw):</div>
@@ -991,7 +1088,7 @@
     <div class="section-title" id="faq">❓ FAQ — Classified Briefings</div>
     <details><summary>Can I commission my OC or a fan character?</summary><p>Yes! Send a clear reference, and extra views (back, outfit details) if you have them.</p></details>
     <details><summary>Do you draw multiple characters or couples?</summary><p>SFW only. Each character adds to the price (use the Characters box above), and bigger scenes are quoted individually.</p></details>
-    <details><summary>Can I get a rush?</summary><p>Ask first. Rush is only possible when I have an open slot, and it adds a fee.</p></details>
+    <details><summary>Can I get a rush?</summary><p>Ask first. Rush is only possible when there are points left that month, and it adds a fee.</p></details>
     <details><summary>What files do I get?</summary><p>A full-resolution PNG. Ask if you need a transparent background.</p></details>
     <details><summary>Can I post it, sell it, or use it for AI?</summary><p>Posting with credit is great. Merch/monetization needs a commercial fee, and reselling or AI training is not allowed.</p></details>
 
@@ -1025,6 +1122,46 @@
 
   <a class="btn fab" href="#calc">✉ Commission me</a>
   <button class="btn alt snd" id="snd" type="button">🔊 Play theme</button>
+  <!-- S.O.S VENDING MACHINE (points system) -->
+  <div class="vend-win" id="vend-win" role="dialog" aria-labelledby="vend-title" hidden>
+    <div class="vend-tb" id="vend-tb"><span aria-hidden="true">🥤</span><span class="vend-t" id="vend-title">S.O.S Vending Machine</span><button class="vend-x" id="vend-x" type="button" aria-label="Close">×</button></div>
+    <div class="vend-body">
+      <p class="vend-lead">To prevent studio burnout and keep quality high, the Brigade runs on a strict <b>Monthly Energy Budget of 8–10 points</b>. Think of it like a vending machine!</p>
+      <div class="vm">
+        <div class="vm-sign">S.O.S VENDING</div>
+        <div class="vm-main">
+          <div class="vm-glass">
+            <div class="vm-shelf s3">
+              <div class="vm-slot pn-item" role="button" tabindex="0" data-cost="1" data-off="SOLD OUT" style="--bg:#e41e2b"><span class="vm-code">B1</span><div class="vm-prod"><img src="assets/funsies/cocacola.png" alt="Coca-Cola" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="vm-fb" hidden>🥤<small>Coca-Cola</small></span></div><span class="vm-name">Chibi Gremlin</span><span class="vm-price">1 pt</span></div>
+              <div class="vm-slot pn-item" role="button" tabindex="0" data-cost="1" data-off="SOLD OUT" style="--bg:#0a5bc4"><span class="vm-code">B2</span><div class="vm-prod"><img src="assets/funsies/pepsi.png" alt="Pepsi" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="vm-fb" hidden>🥤<small>Pepsi</small></span></div><span class="vm-name">Chibi Gremlin</span><span class="vm-price">1 pt</span></div>
+              <div class="vm-slot pn-item" role="button" tabindex="0" data-cost="1" data-off="SOLD OUT" style="--bg:#00a651"><span class="vm-code">B3</span><div class="vm-prod"><img src="assets/funsies/sprite.png" alt="Sprite" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="vm-fb" hidden>🥤<small>Sprite</small></span></div><span class="vm-name">Chibi Gremlin</span><span class="vm-price">1 pt</span></div>
+            </div>
+            <div class="vm-shelf s2">
+              <div class="vm-slot pn-item" role="button" tabindex="0" data-cost="4" data-off="SOLD OUT" style="--bg:#7a4a2a"><span class="vm-code">A1</span><div class="vm-prod"><img src="assets/funsies/snicker.png" alt="Snickers" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="vm-fb" hidden>🍫<small>Snickers</small></span></div><span class="vm-name">Full Illustration</span><span class="vm-price">4 pts</span></div>
+              <div class="vm-slot pn-item" role="button" tabindex="0" data-cost="4" data-off="SOLD OUT" style="--bg:#1c2a5e"><span class="vm-code">A2</span><div class="vm-prod"><img src="assets/funsies/oreo.png" alt="Oreo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="vm-fb" hidden>🍪<small>Oreo</small></span></div><span class="vm-name">Full Illustration</span><span class="vm-price">4 pts</span></div>
+            </div>
+            <div class="vend-note">It should work something like this!</div>
+          </div>
+          <div class="vm-side">
+            <div class="vm-lcd">ENERGY<b class="pn-led" id="pn-led" aria-live="polite">--</b></div>
+            <div class="vm-pad" aria-hidden="true"><i>A</i><i>B</i><i>1</i><i>2</i><i>3</i><i>4</i></div>
+            <p class="vm-left" id="vm-left" aria-live="polite">You have <b>0</b> points left!</p>
+            <button class="vm-coin" id="vm-coin" type="button" title="Insert coin: go to the calculator" aria-label="Insert coin: go to the calculator">INSERT<br>COIN<i></i></button>
+          </div>
+        </div>
+        <div class="vm-flap" id="vm-tray"><span class="vm-push" aria-hidden="true">▼ PUSH ▼</span></div>
+      </div>
+      <p class="vend-hint">👆 Tap a snack or drink, grab it from the tray and <b>drag it onto Amane</b> to feed her! Points drop each time and come back when you reload the page.</p>
+      <p class="vend-legend">🥤 Drinks = <b>Chibi Gremlin</b> (1 point) &nbsp;·&nbsp; 🍫 Snacks = <b>Full Illustration</b> (4 points)</p>
+      <ul class="vend-rules">
+          <li>Orders are accepted only by the points left. <b>No bargaining:</b> with 2 points left you can order up to 2 Chibis, not a 4-point Full Illustration.</li>
+          <li><b>0 points = SOLD OUT.</b> The Brigade doors lock automatically until the next monthly restock.</li>
+          <li>VGen slots are adjusted by hand as points are spent.</li>
+      </ul>
+      <p class="vend-foot">Check the Brigade's points <b>before</b> you order, so Kyon doesn't have to bluntly reject you!</p>
+    </div>
+  </div>
+  <button class="vend-fab" id="vend-fab" type="button" title="S.O.S Vending Machine" aria-label="Open the S.O.S Vending Machine" hidden><img src="assets/sprites/vending.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="vend-em" hidden aria-hidden="true">🥤</span><span class="vend-badge" id="vend-badge">0</span></button>
 
   <!-- LIGHTBOX -->
   <div id="lightbox">
@@ -1047,9 +1184,123 @@
     document.documentElement.classList.add('js');
     const $ = id => document.getElementById(id);
 
-    /* ====== EDIT ME: commission status (open / waitlist / closed) ====== */
-    const STATUS = { state: 'closed', total: 5, taken: 5	};
-    $('status-bar').innerHTML = `<span class="status-badge st-${STATUS.state}">${STATUS.state}</span><span>Slots:</span><span class="slots">${Array.from({length: STATUS.total}, (_, i) => `<i class="slot${i < STATUS.taken ? ' taken' : ''}"></i>`).join('')}</span><span>${Math.max(STATUS.total - STATUS.taken, 0)}/${STATUS.total} open</span>`;
+    /* ====== EDIT ME: monthly points (total 8-10, left = what you still have) ====== */
+    const POINTS = { total: 10, left: 10 };
+    window.BRIGADE_POINTS = POINTS;   // amane.js reads this
+    function renderPoints() {      /* redraws every place that shows the points; call it after POINTS.left changes */
+      const left = Math.max(0, Math.min(POINTS.left, POINTS.total)), out = left === 0;
+      $('status-bar').innerHTML = `<span class="status-badge st-${out ? 'closed' : 'open'}">${out ? 'sold out' : 'open'}</span><span>Points:</span><span class="pts" role="img" aria-label="${left}/${POINTS.total}">${Array.from({length: POINTS.total}, (_, i) => `<i class="pt${i < left ? ' on' : ''}"></i>`).join('')}</span><span>${left}/${POINTS.total} left</span>`;
+      const led = $('pn-led');
+      if (led) { led.textContent = out ? 'SOLD OUT' : 'POINTS ' + left + '/' + POINTS.total; led.classList.toggle('out', out); }
+      document.querySelectorAll('.pn-item').forEach(it => { const off = +it.dataset.cost > left; it.classList.toggle('off', off); it.setAttribute('aria-disabled', off); });
+      const badge = $('vend-badge'); if (badge) { badge.textContent = left; badge.classList.toggle('out', out); }
+      const leftEl = $('vm-left'); if (leftEl) { leftEl.innerHTML = 'You have <b>' + left + '</b> point' + (left === 1 ? '' : 's') + ' left!'; leftEl.classList.toggle('out', out); }
+      if (window.__recalc) window.__recalc();
+    }
+    window.renderPoints = renderPoints;
+    renderPoints();
+
+    /* S.O.S VENDING MACHINE window: X closes it, the floating vending.png button reopens it */
+    (function(){
+      const win = $('vend-win'), fab = $('vend-fab'), tb = $('vend-tb');
+      if (!win || !fab) return;
+      const coin = new Audio('recorder/coin shake.mp3'), vend = new Audio('recorder/vending.mp3');
+      coin.preload = vend.preload = 'auto';
+      const play = a => { try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} };
+      const small = () => window.matchMedia('(max-width:640px)').matches;
+      function openV() { win.hidden = false; fab.hidden = true; try { sessionStorage.removeItem('sos_vend_closed'); } catch (e) {} }
+      function closeV() { win.hidden = true; fab.hidden = false; try { sessionStorage.setItem('sos_vend_closed', '1'); } catch (e) {} }
+      fab.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(coin); });   // coin shake on hover
+      fab.addEventListener('pointerleave', () => coin.pause());
+      fab.addEventListener('click', () => { coin.pause(); play(vend); openV(); });                   // vending on click
+      const tosBtn = $('points-open'); if (tosBtn) tosBtn.addEventListener('click', () => { play(vend); openV(); });
+      $('vend-x').addEventListener('click', closeV);
+      /* INSERT COIN: coin input.mp3 -> 1/10 chance the coin jams (put it in again) -> success coin.mp3 -> calculator */
+      const JAM_CHANCE = 0.1;                                   // EDIT ME: 0.1 = 1 in 10
+      const coinIn = new Audio('recorder/coin input.mp3'), coinOk = new Audio('recorder/success coin.mp3');
+      coinIn.preload = coinOk.preload = 'auto';
+      const coinBtn = $('vm-coin'), wait = ms => new Promise(r => setTimeout(r, ms));
+      const coinNo = new Audio('recorder/declined.mp3'); coinNo.preload = 'auto';
+      let coinBusy = false;
+      coinBtn.addEventListener('click', async () => {
+        if (coinBusy) return; coinBusy = true; coinBtn.disabled = true;
+        const led = $('pn-led'), prev = led ? led.textContent : '';
+        play(coinIn);
+        await Promise.race([new Promise(r => coinIn.addEventListener('ended', r, { once: true })), wait(1500)]);
+        const noPts = POINTS.left <= 0;
+        if (noPts || Math.random() < JAM_CHANCE) {              // declined: no points left, or the coin jams (put it in again)
+          play(coinNo);
+          if (led) led.textContent = noPts ? 'NO POINTS' : 'TRY AGAIN!';
+          await wait(1400); renderPoints();
+          coinBusy = false; coinBtn.disabled = false; return;
+        }
+        play(coinOk); if (led) led.textContent = 'THANKS!';
+        await wait(900); renderPoints();
+        const c = $('calc');
+        if (c) {
+          c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          setTimeout(() => { const t = $('c-tier'); if (t) t.focus({ preventScroll: true }); }, 700);
+        }
+        if (small()) closeV();   // on phones the window would cover the calculator
+        coinBusy = false; coinBtn.disabled = false;
+      });
+      /* VENDING: pick a slot -> item drops into the tray -> drag it onto Amane to feed her.
+         Points are only reduced in memory, so reloading the page resets them. */
+      const tray = $('vm-tray'); let trayItem = null, flashT;
+      const flash = (txt, ms = 1400) => { const l = $('pn-led'); if (!l) return; l.textContent = txt; clearTimeout(flashT); flashT = setTimeout(renderPoints, ms); };
+      const amaneEl = () => document.querySelector('.amane-sprite');
+      const overAmane = (x, y) => { const a = amaneEl(); if (!a || !a.getClientRects().length) return false; const r = a.getBoundingClientRect(), m = 12; return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m; };
+      function feedAmane() {
+        if (!trayItem) return;
+        trayItem.remove(); trayItem = null; tray.classList.remove('has');
+        if (window.AMANE && AMANE.feed) AMANE.feed();
+      }
+      function pickSlot(slot) {
+        if (trayItem) { flash('TAKE ITEM!'); return; }
+        const cost = +slot.dataset.cost;
+        if (POINTS.left < cost) { play(coinNo); flash(POINTS.left <= 0 ? 'NO POINTS' : 'NOT ENOUGH'); return; }
+        POINTS.left -= cost; renderPoints(); play(vend);
+        const img = slot.querySelector('.vm-prod img'), it = document.createElement('div');
+        it.className = 'vm-item'; it.tabIndex = 0; it.setAttribute('role', 'img');
+        it.setAttribute('aria-label', (img ? img.alt : '') + ': drag it to Amane');
+        it.style.setProperty('--bg', slot.style.getPropertyValue('--bg'));
+        it.innerHTML = slot.querySelector('.vm-prod').innerHTML;
+        it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); feedAmane(); } });   // keyboard: feed straight away
+        it.addEventListener('pointerdown', e => {
+          if (e.button > 0) return; e.preventDefault();
+          const ghost = it.cloneNode(true); ghost.classList.add('vm-ghost'); document.body.appendChild(ghost);
+          it.classList.add('lifted'); it.setPointerCapture(e.pointerId);
+          const move = ev => { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; const a = amaneEl(); if (a) a.classList.toggle('feed-hot', overAmane(ev.clientX, ev.clientY)); };
+          const up = ev => {
+            it.removeEventListener('pointermove', move); it.removeEventListener('pointerup', up); it.removeEventListener('pointercancel', up);
+            ghost.remove(); it.classList.remove('lifted'); const a = amaneEl(); if (a) a.classList.remove('feed-hot');
+            if (ev.type === 'pointerup' && overAmane(ev.clientX, ev.clientY)) feedAmane();
+          };
+          it.addEventListener('pointermove', move); it.addEventListener('pointerup', up); it.addEventListener('pointercancel', up); move(e);
+        });
+        tray.appendChild(it); trayItem = it; tray.classList.add('has');
+      }
+      document.querySelectorAll('.vm-slot').forEach(s => {
+        s.addEventListener('click', () => pickSlot(s));
+        s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSlot(s); } });
+      });
+      win.addEventListener('keydown', e => { if (e.key === 'Escape') closeV(); });
+      window.openVending = openV;
+      let closed = false; try { closed = sessionStorage.getItem('sos_vend_closed') === '1'; } catch (e) {}
+      if (closed || small()) closeV(); else openV();
+      /* drag by the title bar (desktop) */
+      let dx = 0, dy = 0, drag = false;
+      tb.addEventListener('pointerdown', e => {
+        if (small() || e.target.closest('button')) return;
+        const r = win.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; drag = true; tb.setPointerCapture(e.pointerId);
+      });
+      tb.addEventListener('pointermove', e => {
+        if (!drag) return;
+        win.style.left = Math.max(0, Math.min(innerWidth - win.offsetWidth, e.clientX - dx)) + 'px';
+        win.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)) + 'px';
+      });
+      const end = () => { drag = false; }; tb.addEventListener('pointerup', end); tb.addEventListener('pointercancel', end);
+    })();
 
     /* THEME SOUND: opt-in only (no autoplay) */
     const theme = new Audio('recorder/steam.mp3'), snd = $('snd');
@@ -1099,8 +1350,16 @@
 
     /* CALCULATOR + REQUEST FORM */
     const tier = $('c-tier'), qty = $('c-qty'), ads = [...document.querySelectorAll('.addons input')];
+    /* points per character: chibi = 1, every other tier = Full Illustration = 4  (EDIT ME) */
+    const PT_COST = { c: 1, h: 4, b: 4, s: 4 };
+    let ptsBlocked = false;
     function calc() {
       const o = tier.selectedOptions[0], k = o.dataset.k, base = +tier.value, q = Math.max(1, Math.min(6, +qty.value || 1));
+      const cost = (PT_COST[k] || 4) * q, left = window.BRIGADE_POINTS ? window.BRIGADE_POINTS.left : Infinity;
+      ptsBlocked = cost > left;
+      $('c-pts-t').textContent = ptsBlocked ? '⛔ Points not enough! Please try again during the next month! (Needs ' + cost + ', only ' + left + ' left.)' : '🥤 This order costs ' + cost + (cost === 1 ? ' point' : ' points') + (left === Infinity ? '.' : ' (' + (left - cost) + ' left after).');
+      $('c-pts').classList.toggle('bad', ptsBlocked);
+      $('c-copy').disabled = ptsBlocked; $('c-mail').classList.toggle('dis', ptsBlocked); $('c-mail').setAttribute('aria-disabled', ptsBlocked);
       let lo = base, hi = base; const names = [];
       ads.forEach(a => {
         const ok = a.dataset.k.includes(k);
@@ -1120,17 +1379,19 @@
       const saved = saveHi ? ` You have saved ${saveLo === saveHi ? m(saveLo) : m(saveLo) + '-' + m(saveHi)}!!!!` : '';
       $('c-promo').textContent = perk + saved;
       $('c-promo').style.display = perk ? 'block' : 'none';
-      $('c-sum').textContent = `Hi! I'd like to commission:\n• Tier: ${o.textContent.split(' — ')[0]} x ${q}\n• Add-ons: ${names.join(', ') || 'none'}\n• Estimate: ${txt}` + (/applied|included/.test(perk) ? `\n• Perk: ${perk.replace(/^\S+\s/, '')}` : '');
+      $('c-sum').textContent = `Hi! I'd like to commission:\n• Tier: ${o.textContent.split(' — ')[0]} x ${q}\n• Add-ons: ${names.join(', ') || 'none'}\n• Estimate: ${txt}\n• Points: ${cost}` + (/applied|included/.test(perk) ? `\n• Perk: ${perk.replace(/^\S+\s/, '')}` : '');
     }
     [tier, qty, ...ads].forEach(el => el.addEventListener('input', calc));
     $('c-req').value = '• Character name + reference link:\n• Pose / expression / mood:\n• Background (none / simple / atmospheric):\n• Anything else:';
+    window.__recalc = calc;
     calc();
     const reqText = () => $('c-sum').textContent + '\n' + $('c-req').value;
     $('c-copy').onclick = async () => {
       try { await navigator.clipboard.writeText(reqText()); $('c-copy').textContent = '✔ Copied!'; } catch (e) { $('c-req').select(); }
       setTimeout(() => { $('c-copy').textContent = '📋 Copy request'; }, 2000);
     };
-    $('c-mail').onclick = e => { e.currentTarget.href = 'mailto:meliketoast639@gmail.com?subject=' + encodeURIComponent('Commission request') + '&body=' + encodeURIComponent(reqText()); };
+    $('c-pts-open').onclick = () => { if (window.openVending) window.openVending(); };
+    $('c-mail').onclick = e => { if (ptsBlocked) { e.preventDefault(); return; } e.currentTarget.href = 'mailto:meliketoast639@gmail.com?subject=' + encodeURIComponent('Commission request') + '&body=' + encodeURIComponent(reqText()); };
 
     /* LIGHTBOX ARROW KEYS */
     const thumbs = [...document.querySelectorAll('.art-thumb')];
